@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  background: #111016;
+  color: #faf8ff;
+  font-family: system-ui, sans-serif;
+  --accent: #ddff76;
+  --muted: #bdb6cd;
+  --line: #383348;
+}
+body { margin: 0; min-width: 280px; }
+a { color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .55; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+  padding: 1rem clamp(1rem, 5vw, 5rem);
+}
+nav, .brand { display: flex; align-items: center; gap: .75rem; }
+.brand { font-size: 1.3rem; font-weight: 800; letter-spacing: -.04em; }
+.brand-icon {
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: .55rem;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+}
+.brand-icon span, .play {
+  width: 0;
+  height: 0;
+  border: .33rem solid transparent;
+  border-left: .52rem solid #16141d;
+  border-right: 0;
+}
+main { width: min(100% - 2rem, 72rem); margin: 0 auto; padding-block: clamp(2rem, 8vw, 6rem); }
+.hero { display: grid; gap: 2.5rem; align-items: center; }
+.hero h1 {
+  font-size: clamp(2.75rem, 8vw, 6rem);
+  font-weight: 820;
+  line-height: 1;
+  letter-spacing: -.075em;
+}
+.hero em { color: var(--accent); font-style: normal; }
+.hero p { color: var(--muted); max-width: 35ch; margin-block: 1.5rem; font-size: 1.1rem; }
+.hero-art {
+  min-height: 17rem;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.75rem;
+  background: radial-gradient(ellipse at 72% 20%, #8770bb, transparent 62%), #231c35;
+}
+.reel {
+  display: grid;
+  place-items: center;
+  width: min(40%, 11rem);
+  aspect-ratio: 9 / 15;
+  border: 1px solid #dbc8f9;
+  border-radius: 1.4rem;
+  transform: rotate(-11deg);
+  background: linear-gradient(145deg, #b39adf, #5a487e 62%, #302448);
+  box-shadow: 1.2rem .8rem 0 #2e2548, 2.4rem 1.6rem 0 #171321;
+}
+.play { border-width: .9rem; border-left: 1.4rem solid var(--accent); border-right: 0; }
+.form-panel {
+  background: #1b1823;
+  border: 1px solid var(--line);
+  border-radius: 1.35rem;
+  width: min(100%, 32rem);
+  margin: auto;
+  padding: clamp(1.35rem, 5vw, 2.5rem);
+}
+.form-panel h1 { font-size: clamp(1.85rem, 5vw, 2.5rem); font-weight: 780; letter-spacing: -.05em; }
+.intro, .hint { color: var(--muted); }
+form { display: grid; gap: 1.05rem; margin-top: 1.4rem; }
+form > label { display: grid; gap: .4rem; font-weight: 600; }
+input:not([type=checkbox]) {
+  width: 100%;
+  border: 1px solid #655a76;
+  background: #14111b;
+  border-radius: .7rem;
+  padding: .65rem .8rem;
+}
+legend { margin-bottom: .65rem; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: .55rem; }
+.chip { cursor: pointer; display: inline-flex; align-items: center; gap: .45rem; border: 1px solid #655a76; border-radius: 2rem; padding: .45rem .75rem; }
+.chip:has(:checked) { border-color: var(--accent); color: var(--accent); }
+.chip input { appearance: auto; accent-color: var(--accent); }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .55rem 1rem; border-radius: .75rem; font-weight: 700; }
+.primary { background: var(--accent); color: #151912; }
+.primary:hover:not(:disabled) { background: #edffa8; }
+.secondary { border: 1px solid #655a76; }
+.secondary:hover:not(:disabled) { background: #2b2538; }
+.hint a { color: var(--accent); text-decoration: underline; }
+.error { color: #ffacbd; margin-block: .4rem; }
+.success { color: var(--accent); }
+@media (min-width: 760px) {
+  .hero { grid-template-columns: 1.1fr .9fr; }
+  .hero-art { min-height: 28rem; }
+}
+
+main:has(.watch) { padding-block: 1rem; }
+.watch { width: clamp(200px, 40svh, 100%); max-width: 100%; margin: auto; }
+.watch iframe { display: block; width: 100%; aspect-ratio: 9 / 16; background: #08080b; border: 0; border-radius: 1rem; }
+.watch-footer { display: flex; justify-content: space-between; align-items: center; gap: .8rem; margin-top: .85rem; }
+.watch h1 { font-weight: 750; letter-spacing: -.035em; font-size: 1.4rem; line-height: 1.15; }
+.watch .hint, .watch .source { font-size: .85rem; }
+.watch .source { color: var(--accent); display: inline-block; margin-top: .45rem; }
+.watch-controls { display: flex; gap: .4rem; }
+.watch-controls button { padding: .5rem; width: 2.75rem; border-radius: 50%; font-size: 1.2rem; }
+@media (max-width: 450px) { .site-header { flex-wrap: wrap; } }
