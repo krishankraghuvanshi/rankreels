@@ -7,6 +7,11 @@ export interface Profile {
 
 export interface Short { id: string; title: string; creator: string; topics: string[] }
 
+export type FeedProfile = 'personal' | 'comparison'
+export type Action = 'save' | 'skip'
+export interface Recommendation extends Short { score: number; reasons: string[] }
+export interface Feed { recommendations: Recommendation[]; feedback: { short: Short; action: Action }[] }
+
 export interface Interest {
   slug: string
   label: string
@@ -104,6 +109,11 @@ export const api = {
       accessToken = undefined
     })
   },
+  feed: (profile: FeedProfile) => protectedRequest<Feed>('/feeds/' + profile),
+  feedback: (profile: FeedProfile, id: string, action: Action | null) =>
+    protectedRequest<Feed>(`/feeds/${profile}/feedback/${id}`, {
+      method: 'PUT', body: JSON.stringify({ action }),
+    }),
   shorts: () => request<Short[]>('/shorts'),
   getInterests: () => request<Interest[]>('/interests'),
   updateProfile: (input: ProfileInput) => protectedRequest<Profile>('/me', {

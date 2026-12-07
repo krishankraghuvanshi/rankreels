@@ -117,3 +117,8 @@ main:has(.watch) { padding-block: 1rem; }
 .watch-controls { display: flex; gap: .4rem; }
 .watch-controls button { padding: .5rem; width: 2.75rem; border-radius: 50%; font-size: 1.2rem; }
 @media (max-width: 450px) { .site-header { flex-wrap: wrap; } }
+.feed-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-block: .8rem; }
+details { padding-block: .65rem; border-top: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 650; }
+.decision { display: grid; grid-template-columns: 1fr auto auto; gap: .6rem; align-items: center; padding-block: .6rem; }
+.decision button { color: var(--accent); }

@@ -126,3 +126,18 @@ class VideoTag(Base):
         ForeignKey("videos.id", ondelete="CASCADE"), primary_key=True
     )
     tag_slug: Mapped[str] = mapped_column(ForeignKey("tags.slug"), primary_key=True, index=True)
+
+
+class ShortFeedback(Base):
+    __tablename__ = "short_feedback"
+    __table_args__ = (
+        CheckConstraint("profile IN ('personal', 'comparison')", name="profile"),
+        CheckConstraint("action IN ('save', 'skip')", name="action"),
+    )
+
+    user_id: Mapped[UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    profile: Mapped[str] = mapped_column(String(12), primary_key=True)
+    short_id: Mapped[str] = mapped_column(String(11), primary_key=True)
+    action: Mapped[str] = mapped_column(String(4))

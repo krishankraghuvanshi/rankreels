@@ -169,3 +169,31 @@ def test_rate_limit(settings: Settings):
         response = browser.post("/api/v1/auth/refresh")
         assert response.status_code == 429
         assert response.headers["retry-after"] == "60"
+
+
+def test_feedback_ranking_and_isolation(client: TestClient):
+    path = "/api/v1/feeds/personal"
+    a = bearer(client.post("/api/v1/auth/register", json=credentials()))
+    b = bearer(client.post("/api/v1/auth/register", json=credentials()))
+    baseline = client.get(path, headers=a).json()
+    items = baseline["recommendations"]
+    assert 30 <= len({item["id"] for item in items}) == len(items) <= 50
+    first = items[0]
+    endpoint = path + "/feedback/" + first["id"]
+
+    def act(action):
+        response = client.put(endpoint, headers=a, json={"action": action})
+        assert response.status_code == 200
+        return response.json()
+
+    saved = act("save")
+    assert saved == act("save")
+    assert all(item["id"] != first["id"] for item in saved["recommendations"])
+    best = saved["recommendations"][0]
+    assert best["score"] == 3 * len(set(first["topics"]) & set(best["topics"])) > 0
+    assert client.get(path, headers=b).json() == baseline
+    assert client.get("/api/v1/feeds/comparison", headers=a).json() == baseline
+    skipped = act("skip")
+    assert skipped["recommendations"][-1]["score"] < 0
+    assert client.get(path, headers=a).json() == skipped
+    assert act(None) == baseline
