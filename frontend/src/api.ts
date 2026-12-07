@@ -5,6 +5,8 @@ export interface Profile {
   interests: string[]
 }
 
+export interface Short { id: string; title: string; creator: string; topics: string[] }
+
 export interface Interest {
   slug: string
   label: string
@@ -102,6 +104,7 @@ export const api = {
       accessToken = undefined
     })
   },
+  shorts: () => request<Short[]>('/shorts'),
   getInterests: () => request<Interest[]>('/interests'),
   updateProfile: (input: ProfileInput) => protectedRequest<Profile>('/me', {
     method: 'PUT', body: JSON.stringify(input),

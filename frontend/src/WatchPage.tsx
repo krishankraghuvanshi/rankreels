@@ -1,17 +1,15 @@
+import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Navigate } from 'react-router-dom'
-import type { Profile } from './api'
-
-const shorts = [
-  { id: 'YiG1RUTVABE', title: 'Double barrel high five', creator: 'GoPro', topics: ['sports', 'fitness'] },
-  { id: 'QOEaDNMfugU', title: 'Giant corn dogs in Seoul', creator: 'seagull food', topics: ['travel'] },
-  { id: 'VhX0YpqeuiU', title: 'Downhill through Stuttgart', creator: 'Red Bull Deutschland Shorts', topics: ['sports', 'gaming'] },
-  { id: 'kchr9yuuNi0', title: 'Red panda spotting', creator: 'RJB Wildlife', topics: ['travel'] },
-]
+import { api, type Profile } from './api'
 
 export function WatchPage({ profile }: { profile: Profile | null }) {
   const [index, setIndex] = useState(0)
+  const catalog = useQuery({queryKey: ['shorts'], queryFn: api.shorts})
+  const shorts = catalog.data ?? []
   if (!profile) return <Navigate to="/login" replace />
+  if (catalog.isError) return <button onClick={() => void catalog.refetch()}>Retry loading Shorts</button>
+  if (!shorts.length) return <p role="status">Loading Shorts…</p>
   const matches = (short: typeof shorts[number]) => Number(short.topics.some(topic => profile.interests.includes(topic)))
   const ordered = [...shorts].sort((a, b) => matches(b) - matches(a))
   const short = ordered[index]

@@ -11,6 +11,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import sessionmaker
 
 from app.auth.routes import router
+from app.catalog import router as catalog_router
 from app.config import Settings
 
 
@@ -38,6 +39,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app = FastAPI(title="ReelRank API", version="0.1.0", lifespan=lifespan)
     app.state.settings = settings
+    app.include_router(catalog_router, prefix="/api/v1")
     app.include_router(router, prefix="/api/v1")
 
     @app.exception_handler(RequestValidationError)
