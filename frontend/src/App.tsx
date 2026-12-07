@@ -2,6 +2,7 @@ import { Link, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api, type Profile } from './api'
 import { AccountPage, profileKey } from './AccountPage'
+import { ComparePage } from './ComparePage'
 import { WatchPage } from './WatchPage'
 import { AuthPage } from './AuthPage'
 import { Brand, ErrorMessage } from './ui'
@@ -48,6 +49,7 @@ export default function App() {
       <nav aria-label="Account">
         {user && <>
           <Link to="/watch">Watch</Link>
+          <Link to="/compare">Compare</Link>
           <Link to="/profile">Profile</Link>
           <button className="button secondary" disabled={logout.isPending}
             onClick={() => logout.mutate()}>Log out</button>
@@ -65,6 +67,7 @@ export default function App() {
             <button className="button secondary" onClick={() => void profile.refetch()}>Retry</button>
           </div>}
         </>} />
+        <Route path="/compare" element={accountRoute(<ComparePage profile={user} />)} />
         <Route path="/watch" element={accountRoute(<WatchPage profile={user} />)} />
         <Route path="/login" element={accountRoute(<AuthPage key="login" mode="login" profile={user} />)} />
         <Route path="/register" element={accountRoute(<AuthPage key="register" mode="register" profile={user} />)} />

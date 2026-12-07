@@ -46,8 +46,14 @@ Compose binds the web service to loopback. The API trusts forwarded client addre
 
 Remaining account hardening includes automated expiry cleanup for session rows, email verification, password recovery, and account export and deletion as the user-owned data model expands. The initial Redis limiter groups requests by client IP.
 
-## Resume here
+## Interview demo
 
-The Watch page currently embeds four curated YouTube Shorts. The browser orders them by the signed-in user's selected interests.
+Open **Compare** after signing in. Both columns use your onboarding interests and the same curated catalog of 39 Shorts. The left column shares feedback with Watch. The right column is a second persistent profile scoped to your account.
 
-The next interview demo should let two profiles start with identical interests, collect saves and skips independently, and compare their next feeds side by side. Start by expanding the catalog to 30–50 distinct Shorts with creator attribution and topic tags. Then persist idempotent feedback per profile, score candidates with explainable topic weights, and show both the ranking differences and the underlying feedback. Verify that undoing feedback updates the ranking and that one profile's events cannot change another profile's preferences.
+1. Choose a Short whose topics you want to demonstrate. Save it on the left and skip it on the right.
+2. Compare the five highest-ranked results, their point breakdowns, and their positions in the other feed. Undo either decision to see its contribution disappear.
+3. Reload to verify persistence. Open Watch to see the personal ranking and revisit saved videos in the feedback history.
+
+Each matching interest adds two points. Each saved Short adds three points per shared topic and each skipped Short subtracts two. Ties follow catalog order. An explicit decision removes that Short from future candidates until undone. Changing a decision replaces its prior contribution. Browsing to the next video is neutral. The model uses account feedback and supports a cold start without engagement statistics.
+
+The catalog stores creator attribution, video IDs and editorial topic tags. YouTube hosts the media. Availability can vary by region and creator settings.

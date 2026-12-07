@@ -122,3 +122,17 @@ details { padding-block: .65rem; border-top: 1px solid var(--line); }
 summary { cursor: pointer; font-weight: 650; }
 .decision { display: grid; grid-template-columns: 1fr auto auto; gap: .6rem; align-items: center; padding-block: .6rem; }
 .decision button { color: var(--accent); }
+.comparison { max-width: 62rem; margin: auto; }
+.comparison h1 { font-size: clamp(2rem,5vw,3.2rem); letter-spacing: -.05em; font-weight: 800; }
+.comparison .intro { max-width: 65ch; }
+.sample-picker { display: grid; gap: .45rem; margin: 1.5rem 0; max-width: 40rem; }
+.sample-picker select { width: 100%; padding: .65rem; background: #211d2b; border: 1px solid var(--line); border-radius: .6rem; }
+.compare-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.rank-column { padding: clamp(.75rem,2vw,1.6rem); background: #1b1823; border: 1px solid var(--line); border-radius: 1rem; overflow-wrap: anywhere; }
+.rank-column h2 { font-weight: 750; font-size: 1.2rem; }
+.rank-column li { border-top: 1px solid var(--line); padding: .9rem 0; }
+.rank-column li a { display: inline-block; font-weight: 700; margin-block: .3rem; }
+.rank-column li p, .rank-column small, .rank-meta { font-size: .85rem; color: var(--muted); }
+.rank-meta { display: flex; justify-content: space-between; gap: .3rem; }
+.rank-meta strong, .rank-column button[aria-pressed=true] { color: var(--accent); }
+@media(max-width: 550px) { .compare-grid { gap: .45rem; } .rank-column .button { padding-inline: .55rem; } }
